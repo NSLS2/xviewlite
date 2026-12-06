@@ -10,12 +10,16 @@ def data_dir():
     """The per-user directory for xviewlite's data.
 
     ``$XVIEWLITE_DATA_DIR`` if it is set, else ``xviewlite`` under
-    ``$XDG_DATA_HOME`` (default ``~/.local/share``).
+    ``$XDG_DATA_HOME`` (default ``~/.local/share``).  As the XDG specification
+    says, a relative ``$XDG_DATA_HOME`` is ignored: it would put the data
+    wherever the application was started, which can be the installed package.
     """
     explicit = os.environ.get('XVIEWLITE_DATA_DIR')
     if explicit:
         return os.path.abspath(os.path.expanduser(explicit))
-    base = os.environ.get('XDG_DATA_HOME') or os.path.join(os.path.expanduser('~'), '.local', 'share')
+    base = os.environ.get('XDG_DATA_HOME', '')
+    if not os.path.isabs(base):
+        base = os.path.join(os.path.expanduser('~'), '.local', 'share')
     return os.path.join(base, 'xviewlite')
 
 
