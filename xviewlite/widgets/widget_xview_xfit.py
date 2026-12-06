@@ -34,6 +34,7 @@ from matplotlib.figure import Figure
 # from xas.file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
 import copy
 from xviewlite.dialogs.FileMetadataDialog import FileMetadataDialog
+from xviewlite.xfit_classes.paths import structure_folder
 from xviewlite.xfit_classes.workers import Worker_Retrive_MatProj_Data as worker_matproj
 from xviewlite.xfit_classes.workers import Worker_Run_Feff_Calculation as worker_feff
 from xviewlite.xfit_classes.workers import WorkerEXAFSFit as worker_fit
@@ -49,8 +50,9 @@ else:
 ATOMIC_SYMBOL_DICT = {'element': [atomic_symbol(i) for i in range(20, 93)]}
 EDGES = {'edges': ['K', 'L3', 'L2', 'L1', 'M5']}
 
-STRUCTURE_FOLDER = os.path.join(pkg_resources.resource_filename('xviewlite', ''), 'structure_data')
-os.makedirs(STRUCTURE_FOLDER, exist_ok=True)
+# FEFF input and output are written here when a calculation is run.  This is a
+# per-user directory, not the package: the installed package is read-only.
+STRUCTURE_FOLDER = structure_folder()
 
 
 class UIXFIT(*uic.loadUiType(ui_path)):
