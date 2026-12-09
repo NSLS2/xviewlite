@@ -23,6 +23,9 @@ dependencies = [
     "xas @ git+https://github.com/NSLS-II-ISS/xas",
 ]
 
+[project.scripts]
+xviewlite = "xviewlite.xview:main"
+
 [project.urls]
 "Homepage" = "https://github.com/NSLS2/xviewlite"
 "Bug Tracker" = "https://github.com/NSLS2/xviewlite/issues"

@@ -1,17 +1,16 @@
 import sys
-from importlib import resources
 from PyQt5 import  QtWidgets, uic
 
 from xas.xasproject import XASProject
 
-from widgets import widget_xview_data, widget_xview_project, widget_xview_xfit
+from xviewlite.resources import package_file
+from xviewlite.widgets import widget_xview_data, widget_xview_project, widget_xview_xfit
+
 if sys.platform == 'darwin':
-    with resources.path('xviewlite.ui', 'ui_xview-mac.ui') as path:
-        ui_path = str(path)
-        print('mac')
+    ui_path = package_file('ui', 'ui_xview-mac.ui')
+    print('mac')
 else:
-    with resources.path('xviewlite.ui', 'ui_xview.ui') as path:
-        ui_path = str(path)
+    ui_path = package_file('ui', 'ui_xview.ui')
 
 class XviewGui(*uic.loadUiType(ui_path)):
     def __init__(self,
@@ -36,8 +35,13 @@ class XviewGui(*uic.loadUiType(ui_path)):
         axis.set_xlabel(label_x, size='13')
         canvas.draw_idle()
 
+def main(argv=None):
+    """Start the application and return its exit status."""
+    app = QtWidgets.QApplication(sys.argv if argv is None else argv)
+    window = XviewGui()
+    window.show()
+    return app.exec_()
+
+
 if __name__ == '__main__':
-    app = QtWidgets.QApplication(sys.argv)
-    main = XviewGui()
-    main.show()
-    sys.exit(app.exec_())
+    sys.exit(main())

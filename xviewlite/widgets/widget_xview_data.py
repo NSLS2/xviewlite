@@ -16,20 +16,14 @@ from pathlib import Path
 
 from matplotlib.figure import Figure
 from xas.xasproject import XASDataSet
-from elements.figure_update import update_figure
-from dialogs.BasicDialogs import message_box
+from xviewlite.elements.figure_update import update_figure
+from xviewlite.dialogs.BasicDialogs import message_box
+from xviewlite.resources import package_file
 from xas.file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
 import copy
 
 
-from importlib import resources
-
-if sys.platform == 'darwin':
-    with resources.path('xviewlite.ui', 'ui_xview_data.ui') as path:
-        ui_path = str(path)
-else:
-    with resources.path('xviewlite.ui', 'ui_xview_data.ui') as path:
-        ui_path = str(path)
+ui_path = package_file('ui', 'ui_xview_data.ui')
 class UIXviewData(*uic.loadUiType(ui_path)):
     def __init__(self, parent=None, *args, **kwargs):
         super().__init__(*args, **kwargs)

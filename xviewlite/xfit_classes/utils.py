@@ -2,7 +2,8 @@
 from xraydb import atomic_symbol
 from PyQt5 import uic
 import os
-import pkg_resources
+
+from xviewlite.resources import package_file
 
 periodic_table = {'element' : [atomic_symbol(i) for i in range(20, 93)]}
 
@@ -43,7 +44,7 @@ def get_default_feff_parameters(title=None):
 
 # PATH = os.sys.path[-1] + '/ui/'
 
-PATH = pkg_resources.resource_filename('xviewlite', 'ui/ui_shell.ui')
+PATH = package_file('ui', 'ui_shell.ui')
 
 class Shell(*uic.loadUiType(PATH)):
     def __init__(self):
