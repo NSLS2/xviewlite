@@ -3,7 +3,6 @@ import matplotlib.patches as mpatches
 import numpy as np
 import pandas as pd
 from lmfit import Parameters
-import pkg_resources
 
 from PyQt5 import  QtWidgets, QtCore, uic
 from PyQt5.QtCore import QSettings, QThread
@@ -34,6 +33,7 @@ from matplotlib.figure import Figure
 # from xas.file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
 import copy
 from xviewlite.dialogs.FileMetadataDialog import FileMetadataDialog
+from xviewlite.resources import package_file
 from xviewlite.xfit_classes.paths import structure_folder
 from xviewlite.xfit_classes.workers import Worker_Retrive_MatProj_Data as worker_matproj
 from xviewlite.xfit_classes.workers import Worker_Run_Feff_Calculation as worker_feff
@@ -41,10 +41,7 @@ from xviewlite.xfit_classes.workers import WorkerEXAFSFit as worker_fit
 from xviewlite.xfit_classes.utils import read_lineEdit_and_perform_sanity_check, get_default_feff_parameters, Shell
 from scipy.interpolate import interp1d
 
-if platform == 'darwin':
-    ui_path = pkg_resources.resource_filename('xview', 'ui/ui_xfit.ui')
-else:
-    ui_path = pkg_resources.resource_filename('xview', 'ui/ui_xfit.ui')
+ui_path = package_file('ui', 'ui_xfit.ui')
 
 
 ATOMIC_SYMBOL_DICT = {'element': [atomic_symbol(i) for i in range(20, 93)]}

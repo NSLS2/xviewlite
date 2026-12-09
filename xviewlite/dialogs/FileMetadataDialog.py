@@ -1,8 +1,9 @@
 from PyQt5 import uic, QtGui, QtCore
-import pkg_resources
 import os
 
-ui_path = pkg_resources.resource_filename('xviewlite', 'dialogs/FileMetadataDialog.ui')
+from xviewlite.resources import package_file
+
+ui_path = package_file('dialogs', 'FileMetadataDialog.ui')
 
 class FileMetadataDialog(*uic.loadUiType(ui_path)):
 

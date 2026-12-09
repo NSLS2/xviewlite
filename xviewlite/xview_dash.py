@@ -16,8 +16,8 @@ from xas import tiled_io
 from xas.tiled_io import filter_node_by_metadata_key, filter_node_for_proposal, sort_nodes_by_metadata_key
 from xas.analysis import check_scan
 
-from dash_elements import app_components
-from dash_elements.app_components import build_proposal_accordion, build_filter_input, build_user_group_card, time_profile
+from xviewlite.dash_elements import app_components
+from xviewlite.dash_elements.app_components import build_proposal_accordion, build_filter_input, build_user_group_card, time_profile
 
 import uuid
 

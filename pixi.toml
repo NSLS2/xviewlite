@@ -17,18 +17,18 @@ pyzmq = ">=27.2.0,<28"
 pyqt5 = "*"
 qtpy = "*"
 pyqtgraph = "*"
-setuptools = "<82"
 xviewlite = { path = ".", editable = true }
 xas = { git = "https://github.com/NSLS-II-ISS/xas" }
 xraylarch = { extras = ["larix"] }
 
 [tasks]
-xviewlite = "python xviewlite/xview.py"
+xviewlite = "xviewlite"
 
 
 [feature.dev.pypi-dependencies]
 xviewlite = { path = ".", editable = true, extras = ["dev"] }
 
 [feature.dev.tasks]
+test = { cmd = "python -m pytest xviewlite/tests", env = { QT_QPA_PLATFORM = "offscreen" } }
 lint = "coverage run -m pytest && coverage report -m && codecov && flake8"
 docs = { cmd = "make -C docs html", depends-on = ["lint"] }
